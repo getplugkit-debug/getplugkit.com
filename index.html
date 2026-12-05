@@ -3,124 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plugkit · Video- en podcast-editing</title>
-<meta name="description" content="Plugkit monteert je hele video of podcast voor YouTube: de juiste camera in beeld, helder geluid en een strak tempo. De sterkste momenten krijg je erbij als shorts.">
-<meta property="og:title" content="Plugkit · Video- en podcast-editing">
-<meta property="og:description" content="Je hele video of podcast volledig gemonteerd, met de sterkste momenten erbij als shorts. Jij neemt op, wij doen de rest.">
+<title>Plugkit · Advertentievideo's voor webshops</title>
+<meta name="description" content="Plugkit laat je product filmen door echte mensen en monteert er 6 advertenties van, elk met een andere opening. Jij test welke verkoopt. Vaste prijs, vooraf bekend.">
+<meta property="og:title" content="Plugkit · Advertentievideo's voor webshops">
+<meta property="og:description" content="Eén product. Zes openingen. Jij ziet welke verkoopt. Echte mensen, geen AI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getplugkit.com/">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="fonts/BricolageGrotesque-latin-4efd1a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root {
-    --wit: #ffffff;
-    --grijs: #f5f5f7;
-    --tekst: #1d1d1f;
-    --zacht: #6e6e73;
-    --lijn: #d2d2d7;
-    --blauw: #0071e3;
-    --blauw-hover: #0077ed;
-    --link: #0066cc;
-    --geel: #FFD23F;
+    --papier: #f3efe6;
+    --papier-2: #ebe5d8;
+    --inkt: #141412;
+    --grijs: #6b675e;
+    --lijn: #d8d1c2;
+    --geel: #ffd23f;
+    --rood: #e8452c;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --hand: "Caveat", cursive;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body {
-    background: var(--wit); color: var(--tekst);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    line-height: 1.47; letter-spacing: -.011em; -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
-  .midden { text-align: center; }
+  body { background: var(--papier); color: var(--inkt); font-family: var(--display); font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  em.s { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+  .hand { font-family: var(--hand); font-weight: 600; }
+  .mono { font-family: var(--mono); }
 
-  /* navigatie */
-  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.8);
-           backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
-           border-bottom: 1px solid rgba(0,0,0,.08); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; }
-  .logo { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 19px; color: var(--tekst); letter-spacing: -.02em; }
-  .logo:hover { text-decoration: none; }
-  .logo svg { width: 16px; height: 24px; }
-  nav { display: flex; align-items: center; gap: 28px; font-size: 13px; }
-  nav a.link { color: var(--tekst); opacity: .8; }
-  nav a.link:hover { opacity: 1; text-decoration: none; }
-
-  .knop { display: inline-block; background: var(--blauw); color: #fff; font-size: 17px; font-weight: 400;
-          padding: 12px 24px; border-radius: 980px; letter-spacing: -.02em; }
-  .knop:hover { background: var(--blauw-hover); text-decoration: none; }
-  .knop.klein { font-size: 13px; padding: 6px 14px; }
-  .meer { font-size: 17px; }
-  .meer::after { content: " ›"; }
-
-  h1 { font-size: clamp(44px, 7vw, 80px); line-height: 1.05; font-weight: 700; letter-spacing: -.035em; }
-  h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.07; font-weight: 700; letter-spacing: -.03em; }
-  h3 { font-size: 24px; line-height: 1.17; font-weight: 600; letter-spacing: -.02em; }
-  .onder { font-size: clamp(19px, 2.2vw, 24px); color: var(--zacht); line-height: 1.33; font-weight: 500; letter-spacing: -.02em; }
+  /* top */
+  header { border-bottom: 1.5px solid var(--inkt); position: sticky; top: 0; background: var(--papier); z-index: 20; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .logo { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 22px; letter-spacing: -.04em; text-decoration: none; }
+  .logo svg { width: 17px; height: 26px; }
+  nav { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 600; }
+  nav a.link { text-decoration: none; }
+  nav a.link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .knop { display: inline-flex; align-items: center; gap: 10px; background: var(--inkt); color: var(--papier); text-decoration: none; font-weight: 600; font-size: 17px;
+          padding: 15px 24px; border: 1.5px solid var(--inkt); box-shadow: 4px 4px 0 var(--geel); transition: transform .12s, box-shadow .12s; }
+  .knop:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--geel); }
+  .knop.geel { background: var(--geel); color: var(--inkt); box-shadow: 4px 4px 0 var(--inkt); }
+  .knop.geel:hover { box-shadow: 6px 6px 0 var(--inkt); }
+  .knop.klein { font-size: 14px; padding: 9px 15px; box-shadow: 3px 3px 0 var(--geel); }
+  .pijl::after { content: "→"; }
 
   /* held */
-  .held { padding: 120px 0 130px; }
-  .held .onder { max-width: 640px; margin: 20px auto 30px; }
-  .held .acties { display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; }
-  .held .klein-tekst { margin-top: 16px; font-size: 14px; color: var(--zacht); }
+  .held { padding: 70px 0 0; }
+  .held-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+  .oogje { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; display: inline-flex; gap: 10px; align-items: center; margin-bottom: 26px; }
+  .oogje::before { content: ""; width: 9px; height: 9px; background: var(--rood); border-radius: 50%; animation: knipper 1.6s infinite; }
+  @keyframes knipper { 50% { opacity: .2; } }
+  h1 { font-size: clamp(46px, 6.4vw, 92px); line-height: .9; font-weight: 800; letter-spacing: -.055em; }
+  h1 .doorgehaald { position: relative; color: var(--grijs); }
+  h1 .doorgehaald::after { content: ""; position: absolute; left: -2%; right: -2%; top: 52%; height: .09em; background: var(--rood); transform: rotate(-3deg); }
+  h1 .geel-blok { background: var(--geel); padding: 0 .12em; margin-left: -.06em; display: inline-block; transform: rotate(-1.2deg); }
+  .intro { font-size: clamp(19px, 1.9vw, 23px); max-width: 540px; margin: 30px 0 34px; line-height: 1.42; }
+  .acties { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .acties .tekstlink { font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+  .belofte { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 30px; font-family: var(--mono); font-size: 13px; color: var(--grijs); }
+  .belofte span::before { content: "✓ "; color: var(--inkt); font-weight: 600; }
 
-  section { padding: 110px 0; }
-  section.grijs { background: var(--grijs); }
-  .kop { text-align: center; max-width: 760px; margin: 0 auto 60px; }
-  .kop .onder { margin-top: 16px; }
+  /* telefoonstapel */
+  .stapel { position: relative; height: 560px; width: 100%; }
+  .tel { position: absolute; width: 210px; aspect-ratio: 9/18.5; background: var(--inkt); border-radius: 30px; padding: 8px; box-shadow: 0 30px 50px -25px rgba(20,20,18,.55); }
+  .scherm { width: 100%; height: 100%; border-radius: 23px; overflow: hidden; position: relative; padding: 18px 14px; display: flex; flex-direction: column; justify-content: space-between;
+            background: radial-gradient(120% 80% at 70% 90%, #6b5a2a 0%, #2b2924 45%, #1b1a17 100%); }
+  .scherm .hook { background: #fff; color: var(--inkt); font-weight: 800; font-size: 15px; line-height: 1.15; padding: 8px 10px; border-radius: 6px; letter-spacing: -.02em; }
+  .scherm .persoon { align-self: center; width: 70px; height: 70px; border-radius: 50%; background: #c9a77a; position: relative; margin-top: 20px; }
+  .scherm .persoon::after { content: ""; position: absolute; left: 50%; top: 82px; transform: translateX(-50%); width: 120px; height: 90px; border-radius: 60px 60px 0 0; background: #8a6d4a; }
+  .scherm .product { position: absolute; right: 26px; bottom: 70px; width: 40px; height: 58px; background: var(--geel); border-radius: 8px; transform: rotate(10deg); box-shadow: 0 6px 12px rgba(0,0,0,.35); }
+  .scherm .balk { height: 3px; background: rgba(255,255,255,.25); border-radius: 2px; position: relative; z-index: 1; }
+  .scherm .balk i { display: block; height: 100%; background: #fff; border-radius: 2px; }
+  .t1 { left: 0; top: 70px; transform: rotate(-9deg); }
+  .t2 { left: 120px; top: 10px; transform: rotate(3deg); z-index: 2; }
+  .t3 { left: 245px; top: 90px; transform: rotate(11deg); }
+  .t2 { outline: 4px solid var(--geel); outline-offset: 5px; }
+  .notitie { position: absolute; font-family: var(--hand); font-size: 30px; line-height: 1; color: var(--rood); z-index: 3; }
+  .n1 { right: -6px; top: -10px; transform: rotate(6deg); }
+  .n1 svg { width: 70px; height: 50px; display: block; margin: 4px 0 0 -10px; }
+  .n2 { left: -10px; bottom: 20px; transform: rotate(-5deg); color: var(--inkt); font-size: 26px; }
+
+  /* lopende balk */
+  .loop { margin-top: 60px; border-top: 1.5px solid var(--inkt); border-bottom: 1.5px solid var(--inkt); background: var(--inkt); color: var(--papier); overflow: hidden; white-space: nowrap; }
+  .loop-in { display: inline-flex; animation: rol 38s linear infinite; padding: 16px 0; }
+  .loop span { font-size: 22px; font-weight: 600; letter-spacing: -.02em; padding: 0 26px; }
+  .loop span::after { content: "✦"; color: var(--geel); margin-left: 52px; font-size: 16px; vertical-align: middle; }
+  @keyframes rol { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .loop-in, .oogje::before { animation: none; } }
+
+  section { padding: 120px 0; }
+  .sectie-kop { display: grid; grid-template-columns: 200px 1fr; gap: 40px; margin-bottom: 64px; align-items: start; }
+  .sectie-kop .nummer { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding-top: 14px; border-top: 1.5px solid var(--inkt); }
+  h2 { font-size: clamp(40px, 5.6vw, 76px); line-height: .95; font-weight: 800; letter-spacing: -.045em; max-width: 900px; }
+  .sectie-kop p { font-size: 21px; color: var(--grijs); max-width: 620px; margin-top: 20px; line-height: 1.45; }
+
+  /* probleem */
+  .gok { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1.5px solid var(--inkt); }
+  .gok > div { padding: 46px 44px; }
+  .gok > div + div { border-left: 1.5px solid var(--inkt); background: var(--geel); }
+  .gok h3 { font-size: 30px; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; margin-bottom: 18px; }
+  .gok ul { list-style: none; display: grid; gap: 12px; }
+  .gok li { padding-left: 30px; position: relative; font-size: 18px; }
+  .gok li::before { position: absolute; left: 0; font-weight: 800; }
+  .gok .min li::before { content: "✕"; color: var(--rood); }
+  .gok .plus li::before { content: "✓"; }
+
+  /* voor wie */
+  section.voorwie-sec { padding-top: 0; margin-top: -70px; }
+  .voorwie { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; border-top: 1.5px solid var(--inkt); padding-top: 40px; }
+  .nummer-los { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+  .voorwie > div:last-child .nummer-los { color: var(--rood); }
+  .voorwie h3 { font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+  .voorwie p { color: var(--grijs); margin-top: 12px; }
+  .wie-ik { margin-top: 64px; max-width: 760px; background: var(--papier-2); border: 1.5px solid var(--inkt); padding: 30px 34px; transform: rotate(-.6deg); }
+  .wie-ik .hand { font-size: 30px; color: var(--rood); line-height: 1; margin-bottom: 10px; }
+  .wie-ik p { font-size: 20px; line-height: 1.45; }
+  @media (max-width: 760px) { .voorwie { grid-template-columns: 1fr; gap: 34px; } .wie-ik { padding: 24px 22px; } .wie-ik p { font-size: 18px; } }
 
   /* stappen */
-  .stappen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .stap { background: var(--wit); border-radius: 28px; padding: 40px 32px; text-align: center; }
-  .stap .nr { width: 44px; height: 44px; border-radius: 50%; background: var(--tekst); color: #fff; font-weight: 600;
-              display: grid; place-items: center; margin: 0 auto 22px; font-size: 18px; }
-  .stap p, .tegel p { color: var(--zacht); font-size: 17px; margin-top: 10px; }
+  section.stappen-sec { background: var(--papier-2); border-top: 1.5px solid var(--inkt); border-bottom: 1.5px solid var(--inkt); }
+  .tijdlijn { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--inkt); }
+  .stap { padding: 30px 26px 10px 0; position: relative; }
+  .stap + .stap { padding-left: 26px; border-left: 1.5px dashed var(--lijn); }
+  .stap .groot { font-size: 96px; font-weight: 800; line-height: .9; letter-spacing: -.06em; -webkit-text-stroke: 1.5px var(--inkt); color: transparent; margin-bottom: 18px; }
+  .stap:last-child .groot { color: var(--geel); }
+  .stap h3 { font-size: 23px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 10px; }
+  .stap p { color: var(--grijs); font-size: 17px; }
+  .stap .wie { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; display: inline-block; padding: 3px 7px; border: 1.2px solid var(--inkt); }
 
-  /* tegels */
-  .tegels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .tegel { background: var(--grijs); border-radius: 28px; padding: 48px 40px; min-height: 260px; }
-  .tegel .accent { font-size: 13px; font-weight: 600; color: var(--zacht); text-transform: uppercase; letter-spacing: .02em; margin-bottom: 12px; }
-  .tegel h3 { font-size: 30px; }
+  /* voorbeelden */
+  .voorbeelden { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .vb { aspect-ratio: 9/16; border: 1.5px dashed var(--grijs); display: grid; place-items: center; text-align: center; color: var(--grijs); font-family: var(--mono); font-size: 13px; padding: 20px; position: relative; }
+  .vb:nth-child(2) { transform: translateY(40px); }
+  .vb video { width: 100%; height: 100%; object-fit: cover; }
+  .vb .hand { position: absolute; bottom: -42px; left: 0; right: 0; font-size: 24px; color: var(--inkt); }
 
-  /* prijzen */
-  .prijzen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .pakket { background: var(--wit); border-radius: 28px; padding: 44px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .pakket .label { font-size: 12px; font-weight: 600; color: #b35c00; text-transform: uppercase; letter-spacing: .03em; height: 18px; margin-bottom: 10px; }
-  .pakket .aantal { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
-  .pakket .bedrag { font-size: 48px; font-weight: 700; letter-spacing: -.03em; margin: 14px 0 0; }
-  .pakket .per-maand { color: var(--zacht); font-size: 15px; }
-  .pakket .omschrijving { color: var(--zacht); font-size: 15px; margin: 18px 0 28px; min-height: 44px; }
-  .pakket .knop { margin-top: auto; }
-  .los { background: var(--wit); border-radius: 28px; padding: 32px 40px; margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .los .aantal { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
-  .los .omschrijving { color: var(--zacht); font-size: 15px; margin-top: 4px; }
-  .los .rechts { display: flex; align-items: center; gap: 28px; }
-  .los .bedrag { font-size: 32px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
-  .los .knop { white-space: nowrap; }
-  .los .bedrag span { color: var(--zacht); font-size: 15px; font-weight: 400; letter-spacing: 0; }
+  /* prijzen: bonnetjes */
+  section.prijs-sec { background: var(--inkt); color: var(--papier); }
+  section.prijs-sec .sectie-kop .nummer { border-color: var(--papier); }
+  section.prijs-sec .sectie-kop p { color: #a8a397; }
+  .bonnen { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; max-width: 980px; }
+  .bon { background: #fbf9f3; color: var(--inkt); font-family: var(--mono); font-size: 14.5px; padding: 34px 30px 30px; position: relative;
+         --tand: 14px; -webkit-mask: radial-gradient(circle at 50% 0, transparent 6px, #000 6.5px) top / var(--tand) 51% repeat-x, radial-gradient(circle at 50% 100%, transparent 6px, #000 6.5px) bottom / var(--tand) 51% repeat-x;
+         mask: radial-gradient(circle at 50% 0, transparent 6px, #000 6.5px) top / var(--tand) 51% repeat-x, radial-gradient(circle at 50% 100%, transparent 6px, #000 6.5px) bottom / var(--tand) 51% repeat-x; }
+  .bon.scheef { transform: rotate(-1.5deg); }
+  .bon.scheef2 { transform: rotate(1.2deg); margin-top: 40px; }
+  .bon .kop { text-align: center; border-bottom: 1.5px dashed #9c978b; padding-bottom: 16px; margin-bottom: 16px; }
+  .bon .kop b { font-family: var(--display); font-size: 28px; font-weight: 800; letter-spacing: -.035em; display: block; }
+  .bon .kop small { color: #6b675e; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .regel { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; }
+  .regel span:last-child { white-space: nowrap; }
+  .bon .totaal { border-top: 1.5px dashed #9c978b; margin-top: 14px; padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+  .bon .totaal b { font-family: var(--display); font-size: 46px; font-weight: 800; letter-spacing: -.04em; }
+  .bon .voet { text-align: center; color: #6b675e; font-size: 12px; margin: 16px 0 22px; }
+  .bon .knop { width: 100%; justify-content: center; font-family: var(--display); }
+  .stempel { position: absolute; top: 26px; right: 18px; font-family: var(--display); font-weight: 800; font-size: 13px; color: var(--rood); border: 2.5px solid var(--rood); padding: 5px 9px; transform: rotate(12deg); letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
+  .prijs-noot { color: #a8a397; font-size: 16px; margin-top: 46px; max-width: 760px; }
+  .prijs-noot b { color: var(--papier); }
+
+  /* vergelijking */
+  .vergelijk { margin-top: 90px; border: 1.5px solid #3a3833; }
+  .vergelijk .rij { display: grid; grid-template-columns: 1.1fr 1fr 1fr; border-top: 1px solid #3a3833; }
+  .vergelijk .rij:first-child { border-top: 0; font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: #a8a397; }
+  .vergelijk .rij > div { padding: 16px 20px; }
+  .vergelijk .rij > div:last-child { background: rgba(255,210,63,.1); color: var(--geel); font-weight: 600; }
+
+  /* vragen */
+  .vragen-grid { display: grid; grid-template-columns: 200px 1fr; gap: 40px; }
+  .vragen-grid .links { position: sticky; top: 100px; align-self: start; }
+  details { border-top: 1.5px solid var(--inkt); padding: 24px 0; }
+  details:last-child { border-bottom: 1.5px solid var(--inkt); }
+  summary { font-size: 24px; font-weight: 800; letter-spacing: -.03em; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--mono); font-weight: 400; font-size: 26px; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--grijs); font-size: 18px; margin-top: 14px; max-width: 680px; }
 
   /* slot */
-  .slot .nummer { color: var(--zacht); font-size: 15px; margin-top: 18px; }
-  .slot .nummer a { color: var(--blauw); }
-  .slot .onder { max-width: 560px; margin: 18px auto 32px; }
-  .slot .acties { display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; }
-  .los.edit { margin: 0 0 20px; border: 2px solid var(--tekst); }
-  .tussenkop { text-align: center; margin: 56px 0 24px; }
+  .slot { background: var(--geel); border-top: 1.5px solid var(--inkt); padding: 110px 0 120px; }
+  .slot h2 { font-size: clamp(48px, 7.4vw, 104px); max-width: 1000px; }
+  .slot .acties { margin-top: 40px; }
+  .slot .knop { box-shadow: 4px 4px 0 var(--papier); }
+  .slot .knop:hover { box-shadow: 6px 6px 0 var(--papier); }
+  .slot .contact { margin-top: 30px; font-family: var(--mono); font-size: 14px; }
+  .slot .contact a { text-underline-offset: 4px; }
 
-  footer { background: var(--grijs); padding: 22px 0; font-size: 12px; color: var(--zacht); border-top: 1px solid var(--lijn); }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  footer a { color: var(--zacht); }
+  footer { background: var(--inkt); color: #a8a397; padding: 60px 0 30px; overflow: hidden; }
+  .woordmerk { font-size: clamp(90px, 21vw, 300px); font-weight: 800; letter-spacing: -.07em; line-height: .78; color: var(--papier); margin-bottom: 40px; }
+  .woordmerk span { color: var(--geel); }
+  footer .onder { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; border-top: 1px solid #3a3833; padding-top: 20px; }
+  footer a { color: #a8a397; }
 
-  @media (max-width: 834px) {
+  @media (max-width: 980px) {
+    .held-grid { grid-template-columns: 1fr; }
+    .stapel { height: 470px; max-width: 460px; margin: 10px auto 0; }
+    .tel { width: 180px; }
+    .t2 { left: 110px; } .t3 { left: 220px; }
+    .tijdlijn { grid-template-columns: 1fr 1fr; }
+    .stap:nth-child(3) { border-left: 0; padding-left: 0; }
+    .bonnen { grid-template-columns: 1fr; max-width: 460px; }
+    .bon.scheef2 { margin-top: 0; }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 20px; }
     nav a.link { display: none; }
-    section { padding: 80px 0; }
-    .held { padding: 80px 0 90px; }
-    .stappen, .tegels, .prijzen { grid-template-columns: 1fr; }
-    .tegel { min-height: 0; padding: 40px 30px; }
-    .los, .los .rechts { flex-direction: column; text-align: center; }
-    .los .rechts { gap: 18px; }
+    section { padding: 84px 0; }
+    .held { padding-top: 46px; }
+    .sectie-kop, .vragen-grid { grid-template-columns: 1fr; gap: 18px; }
+    .sectie-kop .nummer { max-width: 160px; }
+    .vragen-grid .links { position: static; }
+    .gok { grid-template-columns: 1fr; }
+    .gok > div { padding: 34px 26px; }
+    .gok > div + div { border-left: 0; border-top: 1.5px solid var(--inkt); }
+    .tijdlijn { grid-template-columns: 1fr; }
+    .stap, .stap + .stap { padding: 26px 0 18px; border-left: 0; border-top: 1.5px dashed var(--lijn); }
+    .stap:first-child { border-top: 0; }
+    .stap .groot { font-size: 72px; }
+    .voorbeelden { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto; gap: 70px; }
+    .vb:nth-child(2) { transform: none; }
+    .stapel { height: 400px; max-width: 340px; }
+    .tel { width: 150px; border-radius: 24px; padding: 6px; }
+    .scherm { border-radius: 19px; padding: 14px 10px; }
+    .scherm .hook { font-size: 12px; }
+    .t1 { left: -6px; top: 60px; } .t2 { left: 90px; top: 10px; } .t3 { left: 186px; top: 74px; }
+    .n1 { right: -4px; top: -16px; font-size: 24px; }
+    .n2 { bottom: 0; font-size: 22px; }
+    summary { font-size: 20px; }
+    .vergelijk { overflow-x: auto; }
+    .vergelijk .rij { min-width: 560px; }
+    .loop span { font-size: 18px; }
   }
 </style>
 </head>
@@ -129,135 +247,185 @@
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Plugkit">
-      <svg viewBox="0 0 16 24" aria-hidden="true"><rect x="0" y="0" width="16" height="24" rx="4" fill="#1d1d1f"/><path d="M6 8l5.5 4L6 16z" fill="#FFD23F"/></svg>
+      <svg viewBox="0 0 16 24" aria-hidden="true"><rect x="0" y="0" width="16" height="24" rx="4" fill="#141412"/><path d="M6 8l5.5 4L6 16z" fill="#FFD23F"/></svg>
       plugkit
     </a>
     <nav>
       <a class="link" href="#hoe">Hoe het werkt</a>
       <a class="link" href="#prijzen">Prijzen</a>
-      <a class="knop klein" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20heb%20een%20vraag%20over%20Plugkit." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="knop klein" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20heb%20een%20vraag%20over%20advertentievideo%27s%20van%20Plugkit." target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="held midden">
-    <div class="wrap">
-      <h1>Je video of podcast.<br>Volledig gemonteerd.</h1>
-      <p class="onder">Wij monteren je hele video of podcast voor YouTube en leveren de sterkste momenten erbij als kant-en-klare shorts. Jij neemt op, wij doen de rest.</p>
-      <div class="acties">
-        <a class="knop" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20wil%20graag%20een%20prijs%20voor%20de%20edit%20van%20mijn%20video%20of%20podcast." target="_blank" rel="noopener">Vraag een prijs aan</a>
-        <a class="meer" href="#prijzen">Of bekijk de prijzen</a>
+  <section class="held" style="padding-bottom:0">
+    <div class="wrap held-grid">
+      <div>
+        <div class="oogje">Advertentievideo's voor webshops</div>
+        <h1><span class="geel-blok">Zes versies</span> van je advertentie.</h1>
+        <p class="intro">Echte mensen filmen je product. Wij maken er zes advertenties van, elk met een andere opening. Zo zie je in je eigen advertentieaccount welke het beste verkoopt.</p>
+        <div class="acties">
+          <a class="knop" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20heb%20interesse%20in%20het%20proefpakket%20van%20Plugkit%20voor%20mijn%20webshop." target="_blank" rel="noopener">Start met het proefpakket <span class="pijl"></span></a>
+          <a class="tekstlink" href="#prijzen">€495, vaste prijs</a>
+        </div>
+        <div class="belofte"><span>Echte makers, geen AI</span><span>Vooraf bekende prijs</span><span>Onbeperkt gebruiksrecht</span></div>
       </div>
-      <p class="klein-tekst">Voor YouTubers, vloggers, podcasts en tv-makers. Vooraf een vaste prijs, zonder verrassingen achteraf.</p>
-    </div>
-  </section>
 
-  <section id="hoe" class="grijs">
-    <div class="wrap">
-      <div class="kop">
-        <h2>Zo werkt het.</h2>
-        <p class="onder">Jij neemt op zoals je altijd doet. Wij doen de rest.</p>
+      <div class="stapel" aria-label="Drie varianten van dezelfde advertentie met verschillende openingen">
+        <div class="tel t1"><div class="scherm"><div class="balk"><i style="width:22%"></i></div><div class="hook">Opening A<br>Probleem eerst</div><div class="persoon"></div><div class="product"></div></div></div>
+        <div class="tel t2"><div class="scherm"><div class="balk"><i style="width:64%"></i></div><div class="hook">Opening B<br>Eerste indruk</div><div class="persoon"></div><div class="product"></div></div></div>
+        <div class="tel t3"><div class="scherm"><div class="balk"><i style="width:35%"></i></div><div class="hook">Opening C<br>Vergelijking</div><div class="persoon"></div><div class="product"></div></div></div>
+        <div class="notitie n1">één hiervan wint
+          <svg viewBox="0 0 70 50" aria-hidden="true"><path d="M60 4 C 40 10, 22 22, 12 42" fill="none" stroke="#e8452c" stroke-width="3" stroke-linecap="round"/><path d="M4 32 L12 44 L24 36" fill="none" stroke="#e8452c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="notitie n2">zelfde video, andere opening</div>
       </div>
-      <div class="stappen">
-        <div class="stap"><div class="nr">1</div><h3>Je stuurt je opname.</h3><p>Een link of je losse camerabestanden.</p></div>
-        <div class="stap"><div class="nr">2</div><h3>Wij monteren alles.</h3><p>Je volledige video of podcast voor YouTube, met de sterkste momenten erbij als shorts.</p></div>
-        <div class="stap"><div class="nr">3</div><h3>Jij krijgt alles terug.</h3><p>Klaar om te posten op YouTube, Reels, TikTok en Shorts.</p></div>
+    </div>
+
+    <div class="loop" aria-hidden="true">
+      <div class="loop-in">
+        <span>Probleem eerst</span><span>Eerste indruk bij het uitpakken</span><span>Vergelijking met wat je nu gebruikt</span><span>Een veelgestelde vraag beantwoord</span><span>Voor en na</span><span>Eerlijk oordeel na gebruik</span>
+        <span>Probleem eerst</span><span>Eerste indruk bij het uitpakken</span><span>Vergelijking met wat je nu gebruikt</span><span>Een veelgestelde vraag beantwoord</span><span>Voor en na</span><span>Eerlijk oordeel na gebruik</span>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="kop">
-        <h2>Alles zit erin.</h2>
-        <p class="onder">Voor je hele video of podcast en voor elke short.</p>
-      </div>
-      <div class="tegels">
-        <div class="tegel"><div class="accent">Montage</div><h3>De juiste camera<br>op het juiste moment.</h3><p>Het beeld wisselt mee met wie er praat en wie er reageert, zoals bij een tv-montage.</p></div>
-        <div class="tegel"><div class="accent">Geluid</div><h3>Helder en<br>op volume.</h3><p>Iedereen even hard en goed te verstaan, zonder pieken.</p></div>
-        <div class="tegel"><div class="accent">Ondertiteling</div><h3>Woord voor woord.<br>En nagekeken.</h3><p>Namen, vaktermen en spreektaal goed geschreven.</p></div>
-        <div class="tegel"><div class="accent">Openingszin</div><h3>De eerste seconde telt.</h3><p>Elke short begint met een haak die mensen laat blijven kijken.</p></div>
-        <div class="tegel"><div class="accent">Beeld</div><h3>De spreker in beeld.</h3><p>Het beeld volgt wie er praat, ook als je met meerdere mensen aan tafel zit.</p></div>
-        <div class="tegel"><div class="accent">Details</div><h3>Beeld bij wat er gezegd wordt.</h3><p>Wordt er een speler, club of plek genoemd? Dan komt het logo of de persoon even in beeld.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="prijzen" class="grijs">
-    <div class="wrap">
-      <div class="kop">
-        <h2>Prijzen.</h2>
-        <p class="onder">Je hele video of podcast laten editen, met de shorts erbij. Of alleen shorts. Alle prijzen zijn exclusief btw.</p>
-      </div>
-      <div class="los edit">
+      <div class="sectie-kop">
+        <div class="nummer">Waarom</div>
         <div>
-          <div class="aantal">Volledige video- en podcast-edit</div>
-          <p class="omschrijving">Je hele video of podcast gemonteerd: steeds de juiste camera in beeld, rustige cuts, helder geluid en een strak tempo. Klaar voor YouTube, met de sterkste momenten erbij als shorts. De prijs hangt af van hoeveel beeldmateriaal je hebt. Stuur je opname en je krijgt vooraf een vaste prijs, zonder verrassingen achteraf.</p>
-        </div>
-        <div class="rechts">
-          <div class="bedrag">Op aanvraag</div>
-          <a class="knop" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20wil%20graag%20een%20prijs%20voor%20het%20editen%20van%20mijn%20video%20of%20podcast." target="_blank" rel="noopener">Vraag een prijs aan</a>
-        </div>
-      </div>
-      <h3 class="tussenkop">Alleen shorts</h3>
-      <div class="prijzen">
-        <div class="pakket">
-          <div class="label"></div>
-          <div class="aantal">5 shorts</div>
-          <div class="bedrag">€39</div>
-          <div class="per-maand">per aflevering</div>
-          <p class="omschrijving">De sterkste momenten uit één aflevering. Geen abonnement.</p>
-          <a class="knop" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20heb%20interesse%20in%205%20shorts%20van%20een%20aflevering." target="_blank" rel="noopener">WhatsApp ons</a>
-        </div>
-        <div class="pakket">
-          <div class="label"></div>
-          <div class="aantal">15 shorts</div>
-          <div class="bedrag">€99</div>
-          <div class="per-maand">per maand</div>
-          <p class="omschrijving">Elke week een paar shorts op je kanalen.</p>
-          <a class="knop" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20heb%20interesse%20in%20het%20pakket%20van%2015%20shorts%20per%20maand." target="_blank" rel="noopener">WhatsApp ons</a>
-        </div>
-        <div class="pakket">
-          <div class="label">Aanbevolen</div>
-          <div class="aantal">30 shorts</div>
-          <div class="bedrag">€149</div>
-          <div class="per-maand">per maand</div>
-          <p class="omschrijving">Bijna elke dag iets nieuws, voor de laagste prijs per short.</p>
-          <a class="knop" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20heb%20interesse%20in%20het%20pakket%20van%2030%20shorts%20per%20maand." target="_blank" rel="noopener">WhatsApp ons</a>
-        </div>
-      </div>
-      <div class="los">
-        <div>
-          <div class="aantal">Losse shorts</div>
-          <p class="omschrijving">Geen abonnement. Je betaalt alleen voor de shorts die je wilt.</p>
-        </div>
-        <div class="rechts">
-          <div class="bedrag">€9,99 <span>per short</span></div>
-          <a class="knop" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20wil%20graag%20losse%20shorts%20laten%20maken." target="_blank" rel="noopener">WhatsApp ons</a>
+          <h2>Waarom zes varianten?</h2>
+          <p>Of iemand doorscrolt of blijft kijken, hangt vooral af van de eerste paar seconden. Welke opening het beste werkt voor jouw product, weet je pas als je het test. Met zes varianten zie je in je eigen advertentieaccount welke het meeste oplevert, en zet je daar je budget op.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="slot midden">
+  <section class="voorwie-sec">
     <div class="wrap">
-      <h2>Benieuwd wat wij met<br>jouw video doen?</h2>
-      <p class="onder">Stuur je laatste opname en je krijgt vooraf een vaste prijs, zonder verrassingen achteraf.</p>
+      <div class="voorwie">
+        <div>
+          <div class="nummer-los">Voor wie</div>
+          <h3>Webshops die al adverteren op Instagram, Facebook of TikTok en meer uit hun budget willen halen.</h3>
+          <p>Werkt het best voor producten die je kunt opsturen en laten zien: verzorging, huisdieren, keuken, gadgets, mode, wonen.</p>
+        </div>
+        <div>
+          <div class="nummer-los">Niet voor</div>
+          <h3>Diensten, grote meubels, of producten die je niet kunt versturen.</h3>
+          <p>Adverteer je nog niet? Dan is dit waarschijnlijk te vroeg. Begin dan eerst klein met je eigen content.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hoe" class="stappen-sec">
+    <div class="wrap">
+      <div class="sectie-kop">
+        <div class="nummer">Hoe het werkt</div>
+        <div><h2>Hoe het werkt</h2></div>
+      </div>
+      <div class="tijdlijn">
+        <div class="stap"><div class="groot">1</div><span class="wie">Jij</span><h3>Je kiest een pakket</h3><p>Welk product, voor wie. Je betaalt vooraf de vaste prijs.</p></div>
+        <div class="stap"><div class="groot">2</div><span class="wie">Jij</span><h3>Je stuurt het product op</h3><p>Rechtstreeks naar een maker die bij je klanten past. Je krijgt het adres van ons.</p></div>
+        <div class="stap"><div class="groot">3</div><span class="wie">De maker</span><h3>Er wordt gefilmd</h3><p>Volgens een script dat wij schrijven, met meerdere openingen en je product in gebruik.</p></div>
+        <div class="stap"><div class="groot">4</div><span class="wie">Plugkit</span><h3>Montage</h3><p>Video's van 15–30 seconden, ondertiteld, in 9:16 en 4:5. Klaar om te uploaden in Meta of TikTok.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prijzen" class="prijs-sec">
+    <div class="wrap">
+      <div class="sectie-kop">
+        <div class="nummer">Prijzen</div>
+        <div>
+          <h2>Prijzen</h2>
+          <p>Vaste prijzen, exclusief btw. Je betaalt vooraf en weet precies wat je krijgt.</p>
+        </div>
+      </div>
+
+      <div class="bonnen">
+        <div class="bon scheef">
+          <div class="stempel">Begin hier</div>
+          <div class="kop"><small>Plugkit · bon 001</small><b>Proefpakket</b></div>
+          <div class="regel"><span>Echte maker</span><span>1×</span></div>
+          <div class="regel"><span>Video's</span><span>2×</span></div>
+          <div class="regel"><span>Openingen per video</span><span>3×</span></div>
+          <div class="regel"><span>= advertenties</span><span>6</span></div>
+          <div class="regel"><span>Script + montage</span><span>✓</span></div>
+          <div class="regel"><span>Lengte per video</span><span>15–30 sec</span></div>
+          <div class="regel"><span>Formaten</span><span>9:16 + 4:5</span></div>
+          <div class="regel"><span>Ondertiteling</span><span>✓</span></div>
+          <div class="regel"><span>Gebruiksrecht</span><span>onbeperkt</span></div>
+          <div class="regel"><span>Levertijd</span><span>10 werkdagen</span></div>
+          <div class="totaal"><span>TOTAAL</span><b>€495</b></div>
+          <div class="voet">eenmalig · geen abonnement</div>
+          <a class="knop" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20wil%20graag%20starten%20met%20het%20proefpakket%20van%20%E2%82%AC495." target="_blank" rel="noopener">Start met het proefpakket <span class="pijl"></span></a>
+        </div>
+
+        <div class="bon scheef2">
+          <div class="kop"><small>Plugkit · bon 002</small><b>Maandpakket</b></div>
+          <div class="regel"><span>Video's per maand</span><span>4×</span></div>
+          <div class="regel"><span>Openingen per video</span><span>3×</span></div>
+          <div class="regel"><span>= advertenties</span><span>12 / mnd</span></div>
+          <div class="regel"><span>Nieuwe varianten op wat werkte</span><span>✓</span></div>
+          <div class="regel"><span>Script + montage</span><span>✓</span></div>
+          <div class="regel"><span>Gebruiksrecht</span><span>onbeperkt</span></div>
+          <div class="regel"><span>Opzegbaar</span><span>per maand</span></div>
+          <div class="totaal"><span>VANAF, PER MAAND</span><b>€1.195</b></div>
+          <div class="voet">na het proefpakket</div>
+          <a class="knop geel" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20heb%20interesse%20in%20het%20maandpakket%20van%20Plugkit." target="_blank" rel="noopener">Vraag naar het maandpakket <span class="pijl"></span></a>
+        </div>
+      </div>
+
+      <p class="prijs-noot"><b>Het product dat je opstuurt, mag de maker houden.</b> Je krijgt één correctieronde op de montage. Is er iets niet volgens script gefilmd, dan regelen we een nieuwe opname.</p>
+
+      <div class="vergelijk">
+        <div class="rij"><div></div><div>Losse maker via een platform</div><div>Plugkit</div></div>
+        <div class="rij"><div>Montage</div><div>Meestal extra</div><div>Inbegrepen</div></div>
+        <div class="rij"><div>Openingen om te testen</div><div>Per stuk extra</div><div>6 per pakket</div></div>
+        <div class="rij"><div>Script</div><div>Zelf schrijven</div><div>Inbegrepen</div></div>
+        <div class="rij"><div>Gebruiksrecht</div><div>Duur vaak onduidelijk</div><div>Onbeperkt, op papier</div></div>
+        <div class="rij"><div>Prijs</div><div>Optelsom van losse opties</div><div>Vast, vooraf bekend</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap vragen-grid">
+      <div class="links"><div class="sectie-kop" style="display:block;margin:0"><div class="nummer">Vragen</div></div></div>
+      <div>
+        <details><summary>Hoe komt mijn product bij de maker?</summary><p>Na je betaling zoeken we een maker voor je product en krijg je het adres. Jij verstuurt het rechtstreeks. De maker mag het daarna houden.</p></details>
+        <details><summary>Wie zijn de makers?</summary><p>Gewone mensen die goed zijn voor de camera en bij je klanten passen. Geen acteurs en geen AI. Alle makers zijn volwassen en werken met een schriftelijke afspraak.</p></details>
+        <details><summary>Mag ik de video's overal gebruiken?</summary><p>Ja. Als advertentie op Meta en TikTok, op je website en op je eigen kanalen, zo lang als je wilt.</p></details>
+        <details><summary>Zetten jullie de advertenties ook live?</summary><p>Nee, je krijgt de bestanden klaar om te uploaden. Bij de levering krijg je een korte uitleg hoe je de varianten het beste tegen elkaar test.</p></details>
+        <details><summary>Hoe snel heb ik de video's?</summary><p>Binnen 10 werkdagen nadat de maker je product heeft ontvangen.</p></details>
+        <details><summary>Werken jullie ook voor Belgische webshops?</summary><p>Ja, ook voor Vlaanderen, met Nederlandstalige makers.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="slot">
+    <div class="wrap">
+      <h2>Vragen, of meteen beginnen?</h2>
       <div class="acties">
-        <a class="knop" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20wil%20graag%20een%20prijs%20voor%20de%20edit%20van%20mijn%20video%20of%20podcast." target="_blank" rel="noopener">Vraag een prijs aan</a>
-        <a class="meer" href="#prijzen">Of bekijk de prijzen</a>
+        <a class="knop" href="https://wa.me/31634783929?text=Hoi%21%20Ik%20heb%20interesse%20in%20het%20proefpakket%20van%20Plugkit%20voor%20mijn%20webshop." target="_blank" rel="noopener">Start met het proefpakket <span class="pijl"></span></a>
+        <a class="tekstlink" href="https://www.instagram.com/getplugkit/" target="_blank" rel="noopener">of stuur een DM op Instagram</a>
       </div>
-      <p class="nummer">Of app direct naar <a href="https://wa.me/31634783929" target="_blank" rel="noopener">06 34 78 39 29</a></p>
+      <p class="contact">WhatsApp <a href="https://wa.me/31634783929" target="_blank" rel="noopener">06 34 78 39 29</a> · <a href="mailto:contact@getplugkit.com">contact@getplugkit.com</a></p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Plugkit</span>
-    <span>KVK: 42071779 · BTW: NL005473064B67 · De Nieuwe Erven 3, 5431 NV Cuijk</span>
-    <span><a href="https://wa.me/31634783929" target="_blank" rel="noopener">WhatsApp: 06 34 78 39 29</a> · <a href="mailto:contact@getplugkit.com">contact@getplugkit.com</a> · <a href="https://www.instagram.com/getplugkit/" target="_blank" rel="noopener">Instagram: @getplugkit</a></span>
+    <div class="woordmerk">plugkit<span>.</span></div>
+    <div class="onder">
+      <span>© 2026 Plugkit</span>
+      <span>KVK 42071779 · BTW NL005473064B67 · De Nieuwe Erven 3, 5431 NV Cuijk</span>
+      <span><a href="https://www.instagram.com/getplugkit/" target="_blank" rel="noopener">Instagram @getplugkit</a></span>
+    </div>
   </div>
 </footer>
 
